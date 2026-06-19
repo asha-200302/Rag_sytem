@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG System - Document Q&A</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="brand">📚 RAG System</h1>
+            <p class="tagline">Retrieval Augmented Generation</p>
+        </div>
+
+        <div class="upload-section">
+            <h2>Upload Documents</h2>
+            <label for="fileInput" class="file-upload-label">
+                <span class="upload-icon">📁</span>
+                <span class="upload-text">Choose File</span>
+                <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.xlsx,.csv,.json,.html,.pptx,.md,.jpg,.png,.gif,.bmp">
+            </label>
+            <button onclick="uploadDocument()" class="btn btn-primary btn-full">Upload</button>
+            <div id="uploadStatus" class="status-message"></div>
+        </div>
+
+        <div class="documents-section">
+            <h2>Uploaded Files</h2>
+            <div id="documents" class="documents-list">
+                <p class="empty-state">No documents yet</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-bar">
+            <div class="header-content">
+                <h1>RAG System - Ask Questions</h1>
+                <p>Upload documents and get answers powered by retrieval augmented generation</p>
+            </div>
+        </header>
+
+        <!-- Content Grid -->
+        <div class="content-wrapper">
+            <!-- Query Section -->
+            <section class="query-section">
+                <div class="query-card">
+                    <h2>📝 Ask a Question</h2>
+                    
+                    <div class="form-group">
+                        <label for="workflowType">Analysis Type</label>
+                        <select id="workflowType" class="select-input">
+                            <option value="General RAG workflow">General Q&A</option>
+                            <option value="Compliance audit">Compliance Audit</option>
+                            <option value="Research report">Research Report</option>
+                            <option value="Customer support answer">Customer Support</option>
+                            <option value="Summary">Document Summary</option>
+                            <option value="Code review">Code Review</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="queryInput">Your Question</label>
+                        <textarea 
+                            id="queryInput" 
+                            class="textarea-input" 
+                            placeholder="Ask anything about your uploaded documents..."></textarea>
+                    </div>
+
+                    <button onclick="sendWorkflow()" class="btn btn-primary btn-large">
+                        <span class="btn-icon">🔍</span> Analyze
+                    </button>
+                    <div id="workflowStatus" class="status-message"></div>
+                </div>
+            </section>
+
+            <!-- Response & Sources Section -->
+            <section class="response-section">
+                <div class="response-card">
+                    <h2>💡 Response</h2>
+                    <div id="chatMessages" class="response-content chat-messages">
+                        <p class="empty-state">No messages yet. Ask a question on the left.</p>
+                    </div>
+                </div>
+
+                <div class="sources-card">
+                    <h2>📚 Retrieved Documents</h2>
+                    <div id="sources" class="sources-content">
+                        <p class="empty-state">Relevant document snippets will appear here</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

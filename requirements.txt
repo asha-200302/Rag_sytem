@@ -1,0 +1,15 @@
+Flask>=3.1
+PyPDF2>=3.0
+google-generativeai>=0.8.6
+scikit-learn>=1.4
+numpy>=2.0
+python-dotenv>=1.0
+python-docx>=0.8.11
+openpyxl>=3.1
+pandas>=2.0
+beautifulsoup4>=4.12
+lxml>=4.9
+python-pptx>=0.6.21
+Pillow>=10.0
+pytesseract>=0.3.10
+markdown>=3.5
